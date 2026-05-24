@@ -1,0 +1,670 @@
+﻿<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fungsi Invers — Matematika SMA</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Reading Progress Bar -->
+<div class="read-progress" id="readProgress"></div>
+<!-- Floating Particles -->
+<canvas class="particles-canvas" id="particlesCanvas"></canvas>
+
+<!-- ══ NAVBAR ══ -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-icon">f&#8315;&#185;</div>
+      <span class="nav-logo-text">Invers<span>Math</span></span>
+    </a>
+    <div class="nav-pills">
+      <a href="#materi" class="active">Materi</a>
+      <a href="#sifat">Sifat</a>
+      <a href="#contoh">Contoh</a>
+      <a href="#latihan">Latihan</a>
+      <a href="#grafik">Grafik</a>
+      <a href="#kuis">Kuis</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle theme">
+        <span class="theme-icon-dark">🌙</span>
+        <span class="theme-icon-light">☀️</span>
+      </button>
+      <button class="nav-hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<div class="nav-drawer" id="drawer">
+  <a href="#materi" onclick="closeDrawer()">Materi</a>
+  <a href="#sifat" onclick="closeDrawer()">Sifat</a>
+  <a href="#contoh" onclick="closeDrawer()">Contoh</a>
+  <a href="#latihan" onclick="closeDrawer()">Latihan</a>
+  <a href="#grafik" onclick="closeDrawer()">Grafik</a>
+  <a href="#kuis" onclick="closeDrawer()">Kuis</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-chip">Matematika SMA &middot; Kelas XI</div>
+    <h1>
+      <span class="line1">Belajar</span>
+      <span class="line2">Fungsi Invers</span>
+    </h1>
+    <p class="hero-desc">Dari definisi sampai kuis interaktif &mdash; semua yang kamu butuhkan untuk menguasai fungsi invers ada di sini.</p>
+    <div class="hero-btns">
+      <a href="#materi" class="btn btn-cyan">Mulai Belajar &rarr;</a>
+      <a href="#kuis" class="btn btn-ghost">Langsung Kuis</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Topik Materi</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Contoh Soal</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Latihan</div></div>
+      <div class="stat"><div class="stat-num">10</div><div class="stat-label">Soal Kuis</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MATERI ══ -->
+<div id="materi" class="section reveal">
+  <div class="section-head">
+    <div class="section-tag">&#128218; Materi</div>
+    <div class="section-title">Fungsi Invers Lengkap</div>
+    <div class="section-sub">Klik topik di bawah untuk membuka penjelasannya.</div>
+  </div>
+
+  <div class="accordion">
+
+    <!-- 1. Pengertian -->
+    <div class="acc-item" id="acc1">
+      <button class="acc-trigger" onclick="toggleAcc('acc1')">
+        <div class="acc-icon" style="background:var(--cyan-dim);color:var(--cyan)">&#128214;</div>
+        <span class="acc-num">01</span>
+        <span class="acc-title">Pengertian Fungsi Invers</span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="def-box">
+            <h3>&#128214; Definisi</h3>
+            <p>Diberikan fungsi <em>f : A &rarr; B</em>. Invers fungsi <em>f</em>, dinotasikan <strong>f&#8315;&#185;</strong>, adalah fungsi yang memetakan setiap elemen dari <em>B</em> kembali ke elemen di <em>A</em>.</p>
+            <span class="def-highlight">Jika f(a) = b &nbsp;&rArr;&nbsp; f&#8315;&#185;(b) = a</span>
+          </div>
+          <div class="formula-box">
+            <div class="label">Notasi</div>
+            <div class="math">f&#8315;&#185; : B &rarr; A &nbsp;|&nbsp; f&#8315;&#185;(f(x)) = x &nbsp;&amp;&nbsp; f(f&#8315;&#185;(x)) = x</div>
+          </div>
+          <div class="info-box warn">
+            <span class="ib-icon">&#9888;&#65039;</span>
+            <div class="ib-text"><strong>Perhatian!</strong> f&#8315;&#185;(x) <strong>bukan</strong> 1/f(x). Tanda &#8315;&#185; adalah notasi invers, bukan pangkat negatif.</div>
+          </div>
+          <div class="info-box tip">
+            <span class="ib-icon">&#128161;</span>
+            <div class="ib-text"><strong>Analogi:</strong> Fungsi = mengunci pintu. Invers = membuka kunci. Input dan output saling bertukar.</div>
+          </div>
+          <div class="tbl-wrap" style="margin-top:1.25rem">
+            <table>
+              <thead><tr><th>Fungsi f</th><th>Fungsi Invers f&#8315;&#185;</th></tr></thead>
+              <tbody>
+                <tr><td>Domain: A</td><td>Domain: B (= range f)</td></tr>
+                <tr><td>Kodomain: B</td><td>Kodomain: A</td></tr>
+                <tr><td>f(a) = b</td><td>f&#8315;&#185;(b) = a</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:1.25rem; padding:1rem 1.25rem; background:var(--bg2); border:1px solid var(--border); border-radius:var(--radius);">
+            <p style="font-size:.9rem; color:var(--text-muted); margin-bottom:.5rem">Contoh pemetaan:</p>
+            <span class="mh mh-cyan">f = {(1,4),(2,5),(3,6)}</span><br>
+            <span class="mh mh-green" style="margin-top:.4rem">f&#8315;&#185; = {(4,1),(5,2),(6,3)}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Syarat & Cara -->
+    <div class="acc-item" id="acc2">
+      <button class="acc-trigger" onclick="toggleAcc('acc2')">
+        <div class="acc-icon" style="background:var(--purple-dim);color:var(--purple)">&#9889;</div>
+        <span class="acc-num">02</span>
+        <span class="acc-title">Syarat &amp; Cara Menentukan Invers</span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <p style="color:var(--text-muted);font-size:.93rem;margin-bottom:1.25rem">Fungsi <em>f : A &rarr; B</em> memiliki invers <strong>jika dan hanya jika</strong> fungsi tersebut <strong>bijektif</strong>.</p>
+          <div class="props-grid">
+            <div class="prop-card">
+              <div class="pc-icon">1&#65039;&#8419;</div>
+              <h4>Injektif (Satu-satu)</h4>
+              <p>Tidak ada dua input berbeda yang menghasilkan output sama.</p>
+              <div class="pc-math">f(a) = f(b) &rArr; a = b</div>
+            </div>
+            <div class="prop-card">
+              <div class="pc-icon">&#127919;</div>
+              <h4>Surjektif (Onto)</h4>
+              <p>Setiap elemen kodomain punya pasangan di domain.</p>
+              <div class="pc-math">&forall;b&isin;B, &exist;a&isin;A: f(a)=b</div>
+            </div>
+            <div class="prop-card">
+              <div class="pc-icon">&#9989;</div>
+              <h4>Bijektif</h4>
+              <p>Memenuhi keduanya. Syarat <strong>wajib</strong> agar invers ada.</p>
+            </div>
+          </div>
+          <div class="info-box note" style="margin-top:1.25rem">
+            <span class="ib-icon">&#128221;</span>
+            <div class="ib-text"><strong>Uji Garis Horizontal:</strong> Grafik punya invers jika setiap garis horizontal memotong grafik tepat satu kali.</div>
+          </div>
+          <div style="margin-top:1.5rem">
+            <p style="font-weight:600; color:var(--text); margin-bottom:1rem">&#128295; Langkah Menentukan f&#8315;&#185;(x)</p>
+            <div class="steps">
+              <div class="step"><div class="step-num"></div><div class="step-body"><h4>Tulis y = f(x)</h4><p>Nyatakan fungsi secara eksplisit.</p></div></div>
+              <div class="step"><div class="step-num"></div><div class="step-body"><h4>Tukar x dan y</h4><p>Ganti semua x &rarr; y dan y &rarr; x.</p></div></div>
+              <div class="step"><div class="step-num"></div><div class="step-body"><h4>Selesaikan untuk y</h4><p>Isolasi y di ruas kiri.</p></div></div>
+              <div class="step"><div class="step-num"></div><div class="step-body"><h4>Tulis f&#8315;&#185;(x) = y</h4><p>Ganti y dengan notasi invers.</p></div></div>
+            </div>
+          </div>
+          <div class="formula-box" style="margin-top:1.25rem">
+            <div class="label">Ringkasan</div>
+            <div class="math">y=f(x) &rarr; tukar x,y &rarr; x=f(y) &rarr; isolasi y &rarr; f&#8315;&#185;(x)=y</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Grafik -->
+    <div class="acc-item" id="acc3">
+      <button class="acc-trigger" onclick="toggleAcc('acc3')">
+        <div class="acc-icon" style="background:var(--pink-dim);color:var(--pink)">&#128200;</div>
+        <span class="acc-num">03</span>
+        <span class="acc-title">Grafik Fungsi Invers</span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <p style="color:var(--text-muted);font-size:.93rem;margin-bottom:1.25rem">Grafik f&#8315;&#185;(x) adalah <strong>refleksi grafik f(x)</strong> terhadap garis <em>y = x</em>.</p>
+          <div class="graph-wrap">
+            <svg viewBox="0 0 520 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;display:block;margin:auto">
+              <defs>
+                <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                  <path d="M0,0 L0,6 L8,3 Z" fill="#64748b"/>
+                </marker>
+              </defs>
+              <!-- grid -->
+              <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+                <line x1="50" y1="260" x2="490" y2="260"/><line x1="50" y1="160" x2="490" y2="160"/>
+                <line x1="50" y1="60" x2="490" y2="60"/>
+                <line x1="150" y1="20" x2="150" y2="360"/><line x1="250" y1="20" x2="250" y2="360"/>
+                <line x1="350" y1="20" x2="350" y2="360"/><line x1="450" y1="20" x2="450" y2="360"/>
+              </g>
+              <!-- axes -->
+              <line x1="50" y1="20" x2="50" y2="365" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+              <line x1="45" y1="360" x2="495" y2="360" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+              <text x="497" y="365" font-size="12" fill="#64748b">x</text>
+              <text x="54" y="18" font-size="12" fill="#64748b">y</text>
+              <!-- y=x -->
+              <line x1="50" y1="360" x2="490" y2="20" stroke="#475569" stroke-width="1.5" stroke-dasharray="6,4"/>
+              <text x="420" y="32" font-size="11" fill="#64748b" transform="rotate(-40,420,32)">y = x</text>
+              <!-- f(x) cyan -->
+              <polyline points="90,360 140,310 190,260 240,210 290,160 340,110 390,60" stroke="#00e5cc" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <!-- f-1(x) purple dashed -->
+              <polyline points="50,360 100,337 150,314 200,292 250,270 300,247 350,225 400,202 450,180 490,162" stroke="#a855f7" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="8,4"/>
+              <!-- labels -->
+              <text x="34" y="375" font-size="11" fill="#64748b">O</text>
+              <text x="144" y="374" font-size="10" fill="#64748b">1</text>
+              <text x="244" y="374" font-size="10" fill="#64748b">2</text>
+              <text x="344" y="374" font-size="10" fill="#64748b">3</text>
+              <text x="32" y="264" font-size="10" fill="#64748b">2</text>
+              <text x="32" y="164" font-size="10" fill="#64748b">4</text>
+              <rect x="310" y="75" rx="6" width="145" height="22" fill="rgba(0,229,204,0.1)" stroke="rgba(0,229,204,0.3)" stroke-width="1"/>
+              <text x="318" y="90" font-size="11" fill="#00e5cc" font-family="monospace">f(x) = 2x + 1</text>
+              <rect x="310" y="160" rx="6" width="165" height="22" fill="rgba(168,85,247,0.1)" stroke="rgba(168,85,247,0.3)" stroke-width="1"/>
+              <text x="318" y="175" font-size="11" fill="#a855f7" font-family="monospace">f&#8315;&#185;(x) = (x&#8722;1)/2</text>
+            </svg>
+            <div class="graph-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#00e5cc"></div> f(x) = 2x + 1</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#a855f7"></div> f&#8315;&#185;(x) = (x&minus;1)/2</div>
+              <div class="legend-item"><div class="legend-dot" style="background:#475569"></div> y = x (cermin)</div>
+            </div>
+          </div>
+          <div class="info-box tip" style="margin-top:1.25rem">
+            <span class="ib-icon">&#128161;</span>
+            <div class="ib-text">Titik <em>(a, b)</em> pada f(x) &rarr; titik cermin <em>(b, a)</em> pada f&#8315;&#185;(x). Contoh: f melewati (1,3) maka f&#8315;&#185; melewati (3,1).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Komposisi -->
+    <div class="acc-item" id="acc4">
+      <button class="acc-trigger" onclick="toggleAcc('acc4')">
+        <div class="acc-icon" style="background:var(--yellow-dim);color:var(--yellow)">&#128279;</div>
+        <span class="acc-num">04</span>
+        <span class="acc-title">Komposisi &amp; Invers</span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="formula-box">
+            <div class="label">Sifat Komposisi</div>
+            <div class="math">(f &#8728; f&#8315;&#185;)(x) = f(f&#8315;&#185;(x)) = x</div>
+          </div>
+          <div class="formula-box">
+            <div class="label">&nbsp;</div>
+            <div class="math">(f&#8315;&#185; &#8728; f)(x) = f&#8315;&#185;(f(x)) = x</div>
+          </div>
+          <p style="color:var(--text-muted);font-size:.9rem;margin:1rem 0">Komposisi f dengan inversnya selalu menghasilkan <strong style="color:var(--text)">fungsi identitas</strong> I(x) = x.</p>
+          <div class="formula-box">
+            <div class="label">Invers Komposisi</div>
+            <div class="math">(g &#8728; f)&#8315;&#185; = f&#8315;&#185; &#8728; g&#8315;&#185;</div>
+          </div>
+          <div class="info-box warn">
+            <span class="ib-icon">&#9888;&#65039;</span>
+            <div class="ib-text"><strong>Urutan terbalik!</strong> Invers (g&#8728;f) = f&#8315;&#185;&#8728;g&#8315;&#185;, bukan g&#8315;&#185;&#8728;f&#8315;&#185;. Analoginya: pakai sepatu dulu baru kaos kaki &rarr; lepas kaos kaki dulu baru sepatu.</div>
+          </div>
+          <div class="example" style="margin-top:1.25rem">
+            <div class="example-head">
+              <span class="ex-badge">Contoh</span>
+              <span class="ex-title">Invers Komposisi</span>
+            </div>
+            <div class="example-body">
+              <div class="ex-question">f(x) = 2x, g(x) = x + 3. Tentukan (g &#8728; f)&#8315;&#185;(x)!</div>
+              <div class="sol-step"><strong>Metode Langsung:</strong><br>(g&#8728;f)(x) = 2x+3 &rarr; y=2x+3 &rarr; x=(y&minus;3)/2<br><span class="mh mh-cyan">(g&#8728;f)&#8315;&#185;(x) = (x&minus;3)/2</span></div>
+              <div class="sol-step" style="margin-top:.6rem"><strong>Metode Rumus:</strong><br>f&#8315;&#185;(x)=x/2, g&#8315;&#185;(x)=x&minus;3<br>f&#8315;&#185;(g&#8315;&#185;(x)) = f&#8315;&#185;(x&minus;3) = (x&minus;3)/2 &#10003;</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Jenis Fungsi -->
+    <div class="acc-item" id="acc5">
+      <button class="acc-trigger" onclick="toggleAcc('acc5')">
+        <div class="acc-icon" style="background:var(--green-dim);color:var(--green)">&#128203;</div>
+        <span class="acc-num">05</span>
+        <span class="acc-title">Invers Berbagai Jenis Fungsi</span>
+        <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Jenis</th><th>f(x)</th><th>f&#8315;&#185;(x)</th><th>Syarat</th></tr></thead>
+              <tbody>
+                <tr><td><strong style="color:var(--text)">Linear</strong></td><td>ax + b</td><td>(x &minus; b)/a</td><td>a &ne; 0</td></tr>
+                <tr><td><strong style="color:var(--text)">Kuadrat</strong></td><td>x&sup2; (x &ge; 0)</td><td>&radic;x</td><td>Domain dibatasi</td></tr>
+                <tr><td><strong style="color:var(--text)">Pecahan Linear</strong></td><td>(ax+b)/(cx+d)</td><td>(dx&minus;b)/(a&minus;cx)</td><td>ad&minus;bc &ne; 0</td></tr>
+                <tr><td><strong style="color:var(--text)">Eksponen</strong></td><td>a&#739;</td><td>log&#8336;(x)</td><td>a&gt;0, a&ne;1</td></tr>
+                <tr><td><strong style="color:var(--text)">Logaritma</strong></td><td>log&#8336;(x)</td><td>a&#739;</td><td>a&gt;0, a&ne;1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="info-box note" style="margin-top:1.25rem">
+            <span class="ib-icon">&#128204;</span>
+            <div class="ib-text"><strong>f(x) = x&sup2;</strong> tidak punya invers di &reals; karena f(2)=f(&minus;2)=4. Tapi jika domain dibatasi x&ge;0, inversnya adalah f&#8315;&#185;(x) = &radic;x.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /accordion -->
+</div>
+
+<!-- ══ SIFAT ══ -->
+<div class="sifat-bg">
+  <div id="sifat" class="section reveal">
+    <div class="section-head">
+      <div class="section-tag">&#128208; Sifat</div>
+      <div class="section-title">Sifat-Sifat Fungsi Invers</div>
+      <div class="section-sub">Klik kartu untuk melihat contoh dan penjelasan lengkap.</div>
+    </div>
+    <div class="props-grid">
+      <div class="prop-card" onclick="showSifatModal(1)">
+        <div class="pc-icon">&#128260;</div>
+        <h4>Invers dari Invers</h4>
+        <p>Invers dari invers adalah fungsi itu sendiri.</p>
+        <div class="pc-math">(f&#8315;&#185;)&#8315;&#185; = f</div>
+        <div class="pc-click">Klik untuk contoh &rarr;</div>
+      </div>
+      <div class="prop-card" onclick="showSifatModal(2)">
+        <div class="pc-icon">&#129710;</div>
+        <h4>Refleksi Grafik</h4>
+        <p>Grafik f&#8315;&#185; adalah cerminan grafik f terhadap y = x.</p>
+        <div class="pc-click">Klik untuk contoh &rarr;</div>
+      </div>
+      <div class="prop-card" onclick="showSifatModal(3)">
+        <div class="pc-icon">&#128279;</div>
+        <h4>Komposisi = Identitas</h4>
+        <p>Komposisi dengan invers menghasilkan fungsi identitas.</p>
+        <div class="pc-math">f(f&#8315;&#185;(x)) = f&#8315;&#185;(f(x)) = x</div>
+        <div class="pc-click">Klik untuk contoh &rarr;</div>
+      </div>
+      <div class="prop-card" onclick="showSifatModal(4)">
+        <div class="pc-icon">&#8596;&#65039;</div>
+        <h4>Domain &amp; Range Tukar</h4>
+        <p>Domain f&#8315;&#185; = Range f, dan Range f&#8315;&#185; = Domain f.</p>
+        <div class="pc-click">Klik untuk contoh &rarr;</div>
+      </div>
+      <div class="prop-card" onclick="showSifatModal(5)">
+        <div class="pc-icon">&#9889;</div>
+        <h4>Invers Komposisi</h4>
+        <p>Urutan dibalik saat mengambil invers komposisi.</p>
+        <div class="pc-math">(g&#8728;f)&#8315;&#185; = f&#8315;&#185;&#8728;g&#8315;&#185;</div>
+        <div class="pc-click">Klik untuk contoh &rarr;</div>
+      </div>
+      <div class="prop-card" onclick="showSifatModal(6)">
+        <div class="pc-icon">&#127919;</div>
+        <h4>Fungsi Ganjil</h4>
+        <p>Jika f bijektif dan ganjil, maka f&#8315;&#185; juga fungsi ganjil.</p>
+        <div class="pc-click">Klik untuk contoh &rarr;</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SIFAT -->
+<div class="modal-overlay" id="sifatModal" onclick="closeSifatModal()">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeSifatModal()">&times;</button>
+    <div id="sifatModalBody"></div>
+  </div>
+</div>
+
+<!-- ══ CONTOH SOAL ══ -->
+<div id="contoh" class="section reveal">
+  <div class="section-head">
+    <div class="section-tag">&#9999;&#65039; Contoh</div>
+    <div class="section-title">Contoh Soal &amp; Penyelesaian</div>
+    <div class="section-sub">Empat tipe soal dengan langkah penyelesaian lengkap.</div>
+  </div>
+
+  <!-- Soal 1 -->
+  <div class="example">
+    <div class="example-head">
+      <span class="ex-badge">Soal 1</span>
+      <span class="ex-title">Invers Fungsi Linear</span>
+    </div>
+    <div class="example-body">
+      <div class="ex-question">Diketahui f(x) = 3x &minus; 5. Tentukan f&#8315;&#185;(x) dan f&#8315;&#185;(7)!</div>
+      <div class="sol-step"><strong>Langkah 1</strong> &mdash; y = 3x &minus; 5</div>
+      <div class="sol-step"><strong>Langkah 2</strong> &mdash; Tukar: x = 3y &minus; 5</div>
+      <div class="sol-step"><strong>Langkah 3</strong> &mdash; 3y = x + 5 &rarr; <span class="mh mh-cyan">f&#8315;&#185;(x) = (x + 5)/3</span></div>
+      <div class="sol-step"><strong>Hitung f&#8315;&#185;(7)</strong> = (7+5)/3 = 12/3 = <span class="mh mh-green">4</span><br><small style="color:var(--text-dim)">Cek: f(4) = 3(4)&minus;5 = 7 &#10003;</small></div>
+    </div>
+  </div>
+
+  <!-- Soal 2 -->
+  <div class="example">
+    <div class="example-head">
+      <span class="ex-badge">Soal 2</span>
+      <span class="ex-title">Invers Fungsi Pecahan Linear</span>
+    </div>
+    <div class="example-body">
+      <div class="ex-question">f(x) = (2x + 3)/(x &minus; 1), x &ne; 1. Tentukan f&#8315;&#185;(x)!</div>
+      <div class="sol-step"><strong>Tukar x,y:</strong> x = (2y+3)/(y&minus;1)</div>
+      <div class="sol-step"><strong>Selesaikan:</strong> x(y&minus;1) = 2y+3 &rarr; xy&minus;x = 2y+3 &rarr; y(x&minus;2) = x+3<br><span class="mh mh-cyan">f&#8315;&#185;(x) = (x+3)/(x&minus;2), x&ne;2</span></div>
+      <div class="info-box tip" style="margin-top:.75rem">
+        <span class="ib-icon">&#128161;</span>
+        <div class="ib-text"><strong>Tips cepat:</strong> Untuk f(x)=(ax+b)/(cx+d), inversnya f&#8315;&#185;(x)=(dx&minus;b)/(a&minus;cx). Tukar a&harr;d, ubah tanda b dan c.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soal 3 -->
+  <div class="example">
+    <div class="example-head">
+      <span class="ex-badge">Soal 3</span>
+      <span class="ex-title">Fungsi Involusi (Invers = Dirinya Sendiri)</span>
+    </div>
+    <div class="example-body">
+      <div class="ex-question">f(x) = (2x+1)/(x&minus;2). Buktikan f&#8315;&#185;(x) = f(x)!</div>
+      <div class="sol-step">
+        Tukar x,y: x = (2y+1)/(y&minus;2)<br>
+        x(y&minus;2) = 2y+1 &rarr; xy&minus;2x = 2y+1 &rarr; y(x&minus;2) = 2x+1<br>
+        <span class="mh mh-green">f&#8315;&#185;(x) = (2x+1)/(x&minus;2) = f(x) &#10003;</span><br>
+        <small style="color:var(--text-dim)">Fungsi seperti ini disebut <strong>involusi</strong>.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soal 4 -->
+  <div class="example">
+    <div class="example-head">
+      <span class="ex-badge">Soal 4</span>
+      <span class="ex-title">Menentukan f(x) dari f&#8315;&#185;(x)</span>
+    </div>
+    <div class="example-body">
+      <div class="ex-question">f&#8315;&#185;(x) = (4x&minus;2)/(3x+1). Tentukan f(x)!</div>
+      <div class="sol-step">
+        Karena (f&#8315;&#185;)&#8315;&#185; = f, cari invers dari f&#8315;&#185;(x):<br>
+        x = (4y&minus;2)/(3y+1) &rarr; x(3y+1) = 4y&minus;2 &rarr; 3xy&minus;4y = &minus;x&minus;2<br>
+        y(3x&minus;4) = &minus;x&minus;2<br>
+        <span class="mh mh-purple">f(x) = &minus;(x+2)/(3x&minus;4)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LATIHAN ══ -->
+<div class="sifat-bg">
+  <div id="latihan" class="section reveal">
+    <div class="section-head">
+      <div class="section-tag">&#128221; Latihan</div>
+      <div class="section-title">Latihan Soal &amp; Pembahasan</div>
+      <div class="section-sub">Tulis jawabanmu dulu, lalu klik "Cek Jawaban" untuk melihat pembahasan.</div>
+    </div>
+
+    <!-- Soal 1 -->
+    <div class="soal-card">
+      <div class="soal-head"><h4>Soal 1</h4><span class="diff-badge diff-easy">Mudah</span></div>
+      <div class="soal-body">
+        <div class="soal-q">Tentukan f&#8315;&#185;(x) jika f(x) = 5x + 2!</div>
+        <div class="jawab-area">
+          <input type="text" class="jawab-input" placeholder="Tulis jawabanmu di sini... contoh: (x-2)/5" />
+          <button class="cek-btn" onclick="cekJawaban(this)">&#9989; Cek Jawaban</button>
+        </div>
+        <div class="pembahasan">
+          <h5>&#128218; Pembahasan</h5>
+          <p>y = 5x+2 &rarr; x = 5y+2 &rarr; 5y = x&minus;2</p>
+          <span class="mh mh-green">f&#8315;&#185;(x) = (x&minus;2)/5</span><br>
+          <small style="color:var(--text-dim)">Cek: 5&middot;(x&minus;2)/5 + 2 = x &#10003;</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soal 2 -->
+    <div class="soal-card">
+      <div class="soal-head"><h4>Soal 2</h4><span class="diff-badge diff-easy">Mudah</span></div>
+      <div class="soal-body">
+        <div class="soal-q">Diketahui f(x) = 2x &minus; 4. Tentukan f&#8315;&#185;(6)!</div>
+        <div class="jawab-area">
+          <input type="text" class="jawab-input" placeholder="Tulis jawabanmu di sini... contoh: 5" />
+          <button class="cek-btn" onclick="cekJawaban(this)">&#9989; Cek Jawaban</button>
+        </div>
+        <div class="pembahasan">
+          <h5>&#128218; Pembahasan</h5>
+          <p>f&#8315;&#185;(x) = (x+4)/2</p>
+          <span class="mh mh-green">f&#8315;&#185;(6) = (6+4)/2 = 5</span><br>
+          <small style="color:var(--text-dim)">Cek: f(5) = 2(5)&minus;4 = 6 &#10003;</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soal 3 -->
+    <div class="soal-card">
+      <div class="soal-head"><h4>Soal 3</h4><span class="diff-badge diff-med">Sedang</span></div>
+      <div class="soal-body">
+        <div class="soal-q">Tentukan f&#8315;&#185;(x) untuk f(x) = (3x&minus;1)/(x+2), x &ne; &minus;2!</div>
+        <div class="jawab-area">
+          <input type="text" class="jawab-input" placeholder="Tulis jawabanmu di sini..." />
+          <button class="cek-btn" onclick="cekJawaban(this)">&#9989; Cek Jawaban</button>
+        </div>
+        <div class="pembahasan">
+          <h5>&#128218; Pembahasan</h5>
+          <p>x = (3y&minus;1)/(y+2) &rarr; x(y+2) = 3y&minus;1 &rarr; xy&minus;3y = &minus;1&minus;2x &rarr; y(x&minus;3) = &minus;2x&minus;1</p>
+          <span class="mh mh-green">f&#8315;&#185;(x) = &minus;(2x+1)/(x&minus;3), x&ne;3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soal 4 -->
+    <div class="soal-card">
+      <div class="soal-head"><h4>Soal 4</h4><span class="diff-badge diff-med">Sedang</span></div>
+      <div class="soal-body">
+        <div class="soal-q">g(x) = 2x+1, h(x) = x&minus;3. Tentukan (g&#8728;h)&#8315;&#185;(x)!</div>
+        <div class="jawab-area">
+          <input type="text" class="jawab-input" placeholder="Tulis jawabanmu di sini..." />
+          <button class="cek-btn" onclick="cekJawaban(this)">&#9989; Cek Jawaban</button>
+        </div>
+        <div class="pembahasan">
+          <h5>&#128218; Pembahasan</h5>
+          <p>(g&#8728;h)(x) = 2(x&minus;3)+1 = 2x&minus;5 &rarr; y=2x&minus;5 &rarr; 2y=x+5</p>
+          <span class="mh mh-green">(g&#8728;h)&#8315;&#185;(x) = (x+5)/2</span><br>
+          <p style="margin-top:.5rem">Cek via rumus: h&#8315;&#185;(x)=x+3, g&#8315;&#185;(x)=(x&minus;1)/2 &rarr; h&#8315;&#185;(g&#8315;&#185;(x)) = (x&minus;1)/2+3 = (x+5)/2 &#10003;</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soal 5 -->
+    <div class="soal-card">
+      <div class="soal-head"><h4>Soal 5</h4><span class="diff-badge diff-hard">Sulit</span></div>
+      <div class="soal-body">
+        <div class="soal-q">Diketahui f(2x&minus;1) = 4x+3. Tentukan f&#8315;&#185;(x)!</div>
+        <div class="jawab-area">
+          <input type="text" class="jawab-input" placeholder="Tulis jawabanmu di sini..." />
+          <button class="cek-btn" onclick="cekJawaban(this)">&#9989; Cek Jawaban</button>
+        </div>
+        <div class="pembahasan">
+          <h5>&#128218; Pembahasan</h5>
+          <p>Misal u = 2x&minus;1 &rarr; x = (u+1)/2</p>
+          <p>f(u) = 4&middot;(u+1)/2 + 3 = 2(u+1)+3 = 2u+5</p>
+          <span class="mh mh-cyan">f(x) = 2x+5</span><br>
+          <p style="margin-top:.5rem">y = 2x+5 &rarr; 2y = x&minus;5</p>
+          <span class="mh mh-green">f&#8315;&#185;(x) = (x&minus;5)/2</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ GRAFIK INTERAKTIF ══ -->
+<div class="sifat-bg">
+<div id="grafik" class="section reveal">
+  <div class="section-head">
+    <div class="section-tag">&#128202; Grafik Interaktif</div>
+    <div class="section-title">Visualisasi Fungsi &amp; Inversnya</div>
+    <div class="section-sub">Masukkan koefisien fungsi, grafik f(x) dan f&#8315;&#185;(x) langsung tampil otomatis.</div>
+  </div>
+
+  <!-- TYPE SELECTOR -->
+  <div class="gfk-type-bar">
+    <button class="gfk-type-btn active" onclick="setFuncType('linear',this)">Linear &nbsp; ax + b</button>
+    <button class="gfk-type-btn" onclick="setFuncType('pecahan',this)">Pecahan Linear &nbsp; (ax+b)/(cx+d)</button>
+    <button class="gfk-type-btn" onclick="setFuncType('kuadrat',this)">Kuadrat &nbsp; ax² + b &nbsp;(x≥0)</button>
+  </div>
+
+  <div class="gfk-layout">
+    <div class="gfk-panel">
+      <div class="gfk-panel-title">&#9881;&#65039; Parameter Fungsi</div>
+      <div id="inp-linear" class="gfk-inputs">
+        <div class="gfk-field">
+          <label>a <span class="gfk-hint">(koefisien x)</span></label>
+          <input type="number" id="la" value="2" step="0.5" oninput="drawGraph()">
+        </div>
+        <div class="gfk-field">
+          <label>b <span class="gfk-hint">(konstanta)</span></label>
+          <input type="number" id="lb" value="1" step="0.5" oninput="drawGraph()">
+        </div>
+        <div class="gfk-formula-preview" id="prev-linear"></div>
+      </div>
+      <div id="inp-pecahan" class="gfk-inputs" style="display:none">
+        <div class="gfk-field-row">
+          <div class="gfk-field"><label>a</label><input type="number" id="pa" value="2" step="0.5" oninput="drawGraph()"></div>
+          <div class="gfk-field"><label>b</label><input type="number" id="pb" value="3" step="0.5" oninput="drawGraph()"></div>
+        </div>
+        <div class="gfk-field-row">
+          <div class="gfk-field"><label>c</label><input type="number" id="pc" value="1" step="0.5" oninput="drawGraph()"></div>
+          <div class="gfk-field"><label>d</label><input type="number" id="pd" value="-1" step="0.5" oninput="drawGraph()"></div>
+        </div>
+        <div class="gfk-formula-preview" id="prev-pecahan"></div>
+      </div>
+      <div id="inp-kuadrat" class="gfk-inputs" style="display:none">
+        <div class="gfk-field">
+          <label>a <span class="gfk-hint">(koefisien x²)</span></label>
+          <input type="number" id="ka" value="1" step="0.5" oninput="drawGraph()">
+        </div>
+        <div class="gfk-field">
+          <label>b <span class="gfk-hint">(konstanta)</span></label>
+          <input type="number" id="kb" value="0" step="0.5" oninput="drawGraph()">
+        </div>
+        <div class="gfk-formula-preview" id="prev-kuadrat"></div>
+      </div>
+      <div class="gfk-range-row">
+        <div class="gfk-field"><label>x min</label><input type="number" id="xmin" value="-6" step="1" oninput="drawGraph()"></div>
+        <div class="gfk-field"><label>x max</label><input type="number" id="xmax" value="6" step="1" oninput="drawGraph()"></div>
+      </div>
+      <div class="gfk-legend">
+        <div class="gfk-leg-item"><span class="gfk-leg-dot" style="background:#00e5cc"></span> f(x)</div>
+        <div class="gfk-leg-item"><span class="gfk-leg-dot" style="background:#a855f7;border-style:dashed"></span> f&#8315;&#185;(x)</div>
+        <div class="gfk-leg-item"><span class="gfk-leg-dot" style="background:#475569;border-style:dashed"></span> y = x</div>
+      </div>
+      <div class="gfk-info" id="gfk-info"></div>
+    </div>
+    <div class="gfk-canvas-wrap">
+      <canvas id="gfk-canvas"></canvas>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ KUIS ══ -->
+<div id="kuis" class="section reveal">
+  <div class="section-head">
+    <div class="section-tag">&#127919; Kuis</div>
+    <div class="section-title">Kuis Interaktif</div>
+    <div class="section-sub">10 soal pilihan ganda. Selamat mengerjakan!</div>
+  </div>
+  <div class="kuis-wrap">
+    <div class="kuis-head">
+      <h3>Kuis Fungsi Invers</h3>
+      <p>10 soal &middot; Pilihan ganda &middot; Feedback langsung</p>
+      <div class="kuis-progress-track">
+        <div class="kuis-progress-fill" id="progress-bar" style="width:10%"></div>
+      </div>
+    </div>
+    <div id="kuis-body" class="kuis-body">
+      <div class="kuis-qnum" id="q-num">SOAL 1 / 10</div>
+      <div class="kuis-question" id="q-text"></div>
+      <div class="kuis-opts" id="q-options"></div>
+      <div class="kuis-actions">
+        <button class="btn-submit" id="btn-submit" onclick="submitAnswer()">Jawab</button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">Soal Berikutnya &rarr;</button>
+      </div>
+      <div class="kuis-fb" id="kuis-feedback"></div>
+    </div>
+    <div id="kuis-hasil" class="hasil" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="f-logo">f&#8315;&#185; InversMath</div>
+  <p>Dibuat untuk pembelajaran Matematika SMA &middot; Fungsi Invers Kelas XI</p>
+  <p style="margin-top:.4rem; font-size:.78rem; color:var(--text-dim)">Materi &middot; Sifat &middot; Grafik &middot; Komposisi &middot; Latihan &middot; Kuis</p>
+  <div style="margin-top:1.25rem; padding-top:1.25rem; border-top:1px solid var(--border);">
+    <p style="font-size:.85rem; color:var(--text-muted); font-weight:600;">18 &mdash; Indri Rochmandari</p>
+    <p style="font-size:.8rem; color:var(--text-dim); margin-top:.25rem;">XI SIJA 1</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
